@@ -49,8 +49,14 @@ export class Table {
     node.append(plate, bubble);
     const pos = Number(node.dataset.pos);
     const backs = el('div', 'backs');
-    if (pos !== 0) node.append(backs);
-    return { pos, node, name, badge, clock, bubble, backs };
+    const shown = el('div', 'card shown'); // O trunfo virado, se foi este a dar
+    shown.hidden = true;
+    if (pos !== 0) {
+      const tray = el('div', 'tray');
+      tray.append(backs, shown);
+      node.append(tray);
+    }
+    return { pos, node, name, badge, clock, bubble, backs, shown };
   }
 
   buildEmotes() {
@@ -80,6 +86,7 @@ export class Table {
     this.handCards.clear();
     this.trickCards.clear();
     $('hand').replaceChildren();
+    $('my-trump').replaceChildren();
     $('trick').replaceChildren();
     $('panel').hidden = true;
     if ($('last-trick').open) $('last-trick').close();
@@ -127,11 +134,14 @@ export class Table {
       this.selected = null;
       if ($('last-trick').open) $('last-trick').close();
       play('deal');
+      if (g.handNo === 1 && !g.trick?.length && !g.lastTrick?.length) {
+        this.toast(`O teu parceiro é ${s.players[(s.you + 2) % 4].name}`);
+      }
     }
     this.renderScore(s);
     this.renderTrump(g);
+    this.renderTrick(s, before); // Antes dos lugares: o trunfo voa de onde está virado
     this.renderSeats(s);
-    this.renderTrick(s, before);
     this.renderHand(s, newHand);
     this.renderStatus(s);
     this.renderPanel(s, before);
@@ -161,13 +171,10 @@ export class Table {
   }
 
   renderTrump(g) {
-    const id = cardId(g.trump);
     const box = $('trump');
-    if (box.dataset.card === id) return;
-    box.dataset.card = id;
-    box.innerHTML = `<div class="card">${cardFace(g.trump)}</div><span>Trunfo ${suitIcon(g.trump.suit)}</span>`;
-    box.setAttribute('role', 'img');
-    box.setAttribute('aria-label', `Trunfo: ${cardName(g.trump)}`);
+    if (box.dataset.suit === g.trump.suit) return;
+    box.dataset.suit = g.trump.suit;
+    box.innerHTML = `<span>Trunfo</span>${suitIcon(g.trump.suit)}`;
   }
 
   renderSeats(s) {
@@ -180,7 +187,16 @@ export class Table {
       view.node.classList.toggle('away', !p.connected);
       view.node.classList.toggle('winner', g.trickWinner === seat);
       view.node.classList.toggle('team-us', seat % 2 === s.you % 2);
-      view.badge.textContent = g.dealer === seat ? 'deu' : '';
+      const role = ['tu', '', 'parceiro', ''][view.pos];
+      view.badge.textContent = [role, g.dealer === seat ? 'deu' : ''].filter(Boolean).join(' · ');
+      const shows = g.trumpUp && g.dealer === seat && view.pos !== 0;
+      if (shows && view.shown.dataset.card !== cardId(g.trump)) {
+        view.shown.dataset.card = cardId(g.trump);
+        view.shown.innerHTML = cardFace(g.trump);
+        view.shown.setAttribute('role', 'img');
+        view.shown.setAttribute('aria-label', `Trunfo de ${p.name}: ${cardName(g.trump)}`);
+      }
+      view.shown.hidden = !shows;
       if (view.backs.childElementCount !== p.cards) {
         view.backs.replaceChildren(...Array.from({ length: p.cards }, () => el('i')));
       }
@@ -223,7 +239,7 @@ export class Table {
       let node = this.trickCards.get(id);
       if (!node) {
         const pos = position(seat, s.you);
-        node = el('div', `card played slot-${pos}`);
+        node = el('div', `card played slot-${pos} ${pos % 2 ? 'team-them' : 'team-us'}`);
         node.innerHTML = cardFace(card);
         node.setAttribute('role', 'img');
         node.setAttribute('aria-label', `${s.players[seat].name}: ${cardName(card)}`);
@@ -259,7 +275,9 @@ export class Table {
     const to = node.getBoundingClientRect();
     let [x, y] = OFFSET[pos].map((v) => v * Math.min(innerWidth, innerHeight) * 0.4);
     let scale = 0.7;
-    const from = this.handCards.get(id)?.getBoundingClientRect();
+    const { shown } = this.seats[pos];
+    const source = this.handCards.get(id) || (!shown.hidden && shown.dataset.card === id ? shown : null);
+    const from = source?.getBoundingClientRect();
     if (from?.width) {
       x = from.left + from.width / 2 - (to.left + to.width / 2);
       y = from.top + from.height / 2 - (to.top + to.height / 2);
@@ -272,10 +290,12 @@ export class Table {
   }
 
   renderHand(s, newHand) {
-    const box = $('hand');
     const g = s.game;
     const myTurn = s.phase === 'PLAYING' && g.turn === s.you;
-    const sorted = sortHand(g.hand, g.trump.suit);
+    const trumpId = g.trumpUp && g.dealer === s.you ? cardId(g.trump) : null;
+    // O nosso trunfo virado fica na mesa, fora da mão, mas joga-se da mesma forma
+    const sorted = sortHand(g.hand, g.trump.suit)
+      .sort((a, b) => (cardId(a) === trumpId) - (cardId(b) === trumpId));
     const live = new Set(sorted.map(cardId));
     for (const [id, node] of this.handCards) {
       if (!live.has(id)) {
@@ -303,13 +323,15 @@ export class Table {
           );
         }
       }
-      if (box.children[i] !== node.parentElement) box.insertBefore(node.parentElement, box.children[i] || null);
+      const box = $(id === trumpId ? 'my-trump' : 'hand');
+      const index = id === trumpId ? 0 : i;
+      if (box.children[index] !== node.parentElement) box.insertBefore(node.parentElement, box.children[index] || null);
       node.classList.toggle('blocked', myTurn && !card.playable);
       node.classList.toggle('playable', myTurn && card.playable);
       node.classList.toggle('selected', this.selected === id);
       node.setAttribute('aria-disabled', String(!(myTurn && card.playable)));
     });
-    box.classList.toggle('my-turn', myTurn);
+    for (const id of ['hand', 'my-trump']) $(id).classList.toggle('my-turn', myTurn);
   }
 
   // Com rato joga-se à primeira. Com o dedo, as cartas sobrepostas são fáceis de
@@ -355,6 +377,7 @@ export class Table {
       const ready = g.hand.find((c) => cardId(c) === this.selected && c.playable);
       if (ready && touch.matches) text = 'Toca outra vez para jogar';
       else if (!lead) text = 'És tu a sair';
+      else if (this.onlyTableTrump(g)) text = 'Tens de jogar o trunfo da mesa';
       else if (g.hand.some((c) => c.suit === lead)) text = `É a tua vez. Assiste a ${lead}`;
       else text = `É a tua vez. Não tens ${lead}`;
     } else if (s.phase === 'PLAYING' && g.turn >= 0) {
@@ -366,6 +389,11 @@ export class Table {
     }
     if ($('status').textContent !== text) $('status').textContent = text;
     $('status').classList.toggle('mine', s.phase === 'PLAYING' && g.turn === s.you);
+  }
+
+  onlyTableTrump(g) {
+    const playable = g.hand.filter((c) => c.playable);
+    return g.trumpUp && g.hand.length > 1 && playable.length === 1 && cardId(playable[0]) === cardId(g.trump);
   }
 
   renderPanel(s, before) {

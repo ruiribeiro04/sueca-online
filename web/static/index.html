@@ -66,6 +66,7 @@
       <div class="seat pos-3" data-pos="3"></div>
       <div class="seat pos-1" data-pos="1"></div>
       <div class="trick" id="trick"></div>
+      <div class="my-trump" id="my-trump" role="group" aria-label="O teu trunfo, virado na mesa"></div>
       <div class="panel" id="panel" role="dialog" aria-live="polite" hidden></div>
     </div>
     <div class="me">
@@ -84,13 +85,14 @@
 
   <dialog id="rules" class="sheet">
     <h2 tabindex="-1" autofocus>Como se joga</h2>
-    <p>Quatro jogadores, duas duplas. O teu parceiro está à tua frente. Cada um recebe 10 cartas e ganha a mão a dupla que fizer mais de 60 dos 120 pontos.</p>
+    <p>Quatro jogadores, duas duplas. O teu parceiro está à tua frente. A tua dupla é a <b class="us-text">azul</b> e a outra a <b class="them-text">vermelha</b>. Cada um recebe 10 cartas e ganha a mão a dupla que fizer mais de 60 dos 120 pontos.</p>
     <table>
       <caption>Da mais forte para a mais fraca</caption>
       <tr><th>Ás</th><th>7</th><th>K</th><th>Q</th><th>J</th><th>6 5 4 3 2</th></tr>
       <tr><td>11</td><td>10</td><td>4</td><td>3</td><td>2</td><td>0</td></tr>
     </table>
     <ul>
+      <li>Quem dá vira a sua carta de trunfo na mesa e fica com 9 na mão. A carta continua a ser dele e joga-a quando quiser, como as outras.</li>
       <li>Joga-se para a direita. Quem sai escolhe o naipe e os outros <b>têm de assistir</b>, se tiverem.</li>
       <li>Se não tens o naipe, jogas o que quiseres: podes cortar com trunfo ou baldar-te.</li>
       <li>Ganha a vaza o trunfo mais alto ou, sem trunfos, a carta mais alta do naipe de saída. Quem ganha sai a seguir.</li>

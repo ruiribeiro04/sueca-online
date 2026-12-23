@@ -74,7 +74,7 @@ Isto protege a tua conta, não o teu tráfego: quem gere o servidor vê o teu IP
 ## Regras
 
 - Ordem: Ás (11), 7 (10), Rei (4), Rainha (3), Valete (2), 6, 5, 4, 3, 2.
-- O trunfo é a carta virada de quem dá. Sai quem está à direita e joga-se para a direita.
+- O trunfo é a carta virada de quem dá, que fica com 9 na mão e a joga da mesa quando quiser. Sai quem está à direita e joga-se para a direita.
 - É obrigatório assistir. O servidor recusa a renúncia.
 - 61 pontos ou mais valem 1 jogo, 91 ou mais valem 2, e a bandeira (os 120 pontos) vale 4.
 - Com 60 a 60 ninguém marca e a mão seguinte vale mais um jogo.
