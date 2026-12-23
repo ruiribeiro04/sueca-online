@@ -58,36 +58,8 @@ export const mark = (seed) => {
 
 const WHITE = '#fffdf6';
 
-function capEdge() {
-  const teeth = 21;
-  let d = '';
-  for (let i = 0; i < teeth; i++) {
-    const at = (k, radius) => {
-      const a = ((i + k) / teeth) * Math.PI * 2;
-      return `${(50 + Math.cos(a) * radius).toFixed(1)} ${(50 + Math.sin(a) * radius).toFixed(1)}`;
-    };
-    d += `${i ? 'L' : 'M'}${at(0, 45)}Q${at(0.12, 50)} ${at(0.3, 49.5)}Q${at(0.5, 50.5)} ${at(0.7, 49.5)}Q${at(0.88, 50)} ${at(1, 45)}`;
-  }
-  return `${d}Z`;
-}
-const CAP = capEdge();
-
-// Nós somos caricas
-const cap = () => `
-  <path d="${CAP}" fill="#1836a3"/>
-  <circle cx="50" cy="50" r="42" fill="#0f2478"/>
-  <circle cx="50" cy="49" r="40.500" fill="#2347c9"/>
-  <circle cx="50" cy="49" r="35" fill="none" stroke="${WHITE}" stroke-width="1.600" stroke-dasharray="1 4.500" stroke-linecap="round"/>
-  <path d="M17 38A36 36 0 0 1 46 13" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>`;
-
-// Eles são rolhas, do lado que esteve no tinto
-const cork = () => `
-  <path d="M4 50V60C6 84 26 99 50 99S94 84 96 60V50Z" fill="#9a6a38"/>
-  <path d="M50 2C76 2 96 20 96 47S77 92 49 92 4 73 4 47 23 2 50 2Z" fill="#d9ad76"/>
-  <g fill="#a87642"><ellipse cx="15" cy="34" rx="4" ry="1.700" transform="rotate(-50 15 34)"/><ellipse cx="84" cy="70" rx="4" ry="1.600" transform="rotate(-45 84 70)"/><circle cx="50" cy="6.500" r="1.700"/><circle cx="11" cy="54" r="1.600"/><circle cx="90" cy="36" r="1.900"/><circle cx="34" cy="87" r="1.800"/><circle cx="68" cy="86" r="1.300"/><circle cx="27" cy="12" r="1.500"/><circle cx="77" cy="15" r="1.400"/></g>
-  <path d="M48 11C62 8 74 14 80 25S88 43 84 56 76 77 62 81 38 86 27 77 11 60 13 45 19 25 28 18 38 13 48 11Z" fill="#8d1238"/>
-  <path d="M54 15C68 15 78 27 80 42C70 30 58 24 40 21Q44 15 54 15Z" fill="#b03a61"/>
-  <g fill="#5d0a24"><ellipse cx="24" cy="38" rx="3.500" ry="1.500" transform="rotate(30 24 38)"/><ellipse cx="74" cy="66" rx="3.500" ry="1.500" transform="rotate(-40 74 66)"/><circle cx="35" cy="77" r="1.700"/><circle cx="70" cy="22" r="1.500"/></g>`;
+// Nós somos caricas; eles são rolhas, do lado que esteve no tinto.
+const piece = (mine) => `<image href="/img/${mine ? 'carica' : 'rolha'}.webp" width="100" height="100"/>`;
 
 // O Francisco da Concertina, quando se senta à mesa
 const concertina = (mine) => {
@@ -109,7 +81,7 @@ const FACES = {
   snail: `<path d="M26 45H40M60 45H74"/><ellipse cx="50" cy="66" rx="7" ry="8" fill="${WHITE}"/><path d="M70 22H80L70 33H80" stroke-width="4"/>`,
 };
 export const SAYINGS = {
-  clap: 'Boa!', laugh: 'Ahahah!', cry: 'Estamos tramados', pinch: 'Ma che?!', fire: 'Toma lá!', snail: 'Joga lá isso!',
+  clap: 'Boa, carago!', laugh: 'Ahahah!', cry: 'Tamos lixados', pinch: "Qu'é isso, pá?!", fire: 'Toma lá, morcão!', snail: 'Joga lá isso!',
 };
 
 const escape = (text) => text.replace(/[&<>]/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -120,7 +92,7 @@ export function token({ mine, name = '', letter = initial(name), face = '' }) {
   const chico = isChico(name);
   let top = '';
   if (FACES[face]) top = `<g fill="none" stroke="${WHITE}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${FACES[face]}</g>`;
-  else if (!chico || letter !== initial(name)) top = `<text x="50" y="${mine ? 65 : 63}" text-anchor="middle" class="letter" fill="${WHITE}">${escape(letter)}</text>`;
-  const base = chico && !top ? concertina(mine) : mine ? cap() : cork();
+  else if (!chico || letter !== initial(name)) top = `<text x="50" y="${mine ? 66 : 62}" text-anchor="middle" class="letter" fill="${WHITE}">${escape(letter)}</text>`;
+  const base = chico && !top ? concertina(mine) : piece(mine);
   return svg('0 0 100 100', base + top, `token ${chico && !top ? 'concertina' : ''}`);
 }
