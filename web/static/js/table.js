@@ -2,7 +2,7 @@
 // das cartas são reaproveitados entre estados para as animações serem contínuas.
 
 import { SAYINGS, isChico, longestWord, loops, mark, svg, token } from './art.js';
-import { cardFace, cardId, cardName, sortHand, suitDoodle, suitIcon } from './cards.js';
+import { cardFace, cardId, cardName, sortHand, suitIcon, suitMark } from './cards.js';
 import { play } from './sound.js';
 
 const $ = (id) => document.getElementById(id);
@@ -247,7 +247,7 @@ export class Table {
     if (box.dataset.suit === g.trump.suit) return;
     box.dataset.suit = g.trump.suit;
     box.innerHTML = `<span>trunfo</span>${suitIcon(g.trump.suit)}`;
-    $('doodle').innerHTML = suitDoodle(g.trump.suit);
+    $('doodle').innerHTML = suitMark(g.trump.suit);
   }
 
   renderSeats(s) {
