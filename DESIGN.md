@@ -1,15 +1,15 @@
 ---
 version: alpha
 name: Suecada, no Café do Silvareira
-description: Sueca jogada numa toalha de papel, com caneta, cartas gastas e caricas. Nada é interface, tudo é uma coisa que existe numa tasca.
+description: Sueca jogada numa toalha de papel, com caneta, cartas e caricas, tudo recortado em cinco tintas. Nada é interface, tudo é uma coisa que existe numa tasca.
 colors:
   primary: "#1836A3"
-  secondary: "#A3182A"
+  secondary: "#C01F1A"
   tertiary: "#FFC21A"
   neutral: "#ECECE6"
   on-primary: "#FFFFFF"
   tinta-preta: "#17171D"
-  naipe-vermelho: "#C8201C"
+  naipe-vermelho: "#D0231C"
   papel: "#FFFFFF"
   barro: "#8A3F1C"
   caramelo: "#DB8F2B"
@@ -96,15 +96,15 @@ As duas personagens da mesa são as duplas:
 - **Nós somos as caricas azuis**, escritas a caneta azul.
 - **Eles são as caricas vermelhas**, escritas a caneta vermelha. A palavra «parceiro» ou «adversário» acompanha sempre a cor.
 
-A diferença vê-se pela forma, pela cor e pela palavra, e por isso não depende de distinguir cores.
+A diferença vê-se pela cor, pelo lugar e pela palavra, e por isso não depende de distinguir cores.
 
 ## Colors
 
 - **Caneta azul** (`primary`): a esferográfica. É a nossa dupla e tudo o que se pode carregar.
-- **Tinto** (`secondary`): a mancha do vinho. É só da outra dupla.
+- **Caneta vermelha** (`secondary`): a outra dupla e os avisos.
 - **Mostarda** (`tertiary`): só dentro das cartas e nos objetos. Nunca em botões nem em texto.
-- **Toalha** (`neutral`): branco frio de papel barato. O creme é só do papel das cartas, para se destacarem dela.
-- **Vermelho de naipe** (`naipe-vermelho`): laranja de tinta de baralho, longe do tinto para não se confundir com uma dupla.
+- **Toalha** (`neutral`): branco frio de papel barato. As cartas são de um branco puro, para se destacarem dela.
+- **Vermelho de naipe** (`naipe-vermelho`): copas, ouros, o fundo das figuras vermelhas e a chapa das caricas deles.
 - **Barro, caramelo e inox**: a parede de azulejo dos anos 70 e o balcão. Só na entrada.
 
 ## Typography
@@ -115,7 +115,7 @@ A diferença vê-se pela forma, pela cor e pela palavra, e por isso não depende
 
 ## Layout
 
-A toalha ocupa o ecrã inteiro, sem moldura nem caixas. Os lugares são os da mesa: nós em baixo, o parceiro em frente, os adversários dos lados, já na sala de espera. As dobras da toalha cruzam-se ao centro e a vaza cai em cima delas. O naipe de trunfo está garatujado no meio da mesa, por baixo das cartas.
+A toalha ocupa o ecrã inteiro, sem moldura nem caixas. Os lugares são os da mesa: nós em baixo, o parceiro em frente, os adversários dos lados, já na sala de espera. As dobras da toalha cruzam-se ao centro e a vaza cai em cima delas. O naipe de trunfo está apagado no meio da mesa, por baixo das cartas.
 
 Deitado, no telemóvel, os apontamentos passam para os lados e a vaza fica com a altura toda.
 
@@ -125,7 +125,9 @@ Só os objetos têm sombra: cartas, caricas, guardanapo e talão. A caneta não 
 
 ## Shapes
 
-Tudo o que é ilustração parece impresso numa caixa de fósforos dos anos 60 ou 70: contorno preto grosso, formas recortadas, poucas tintas, bordo irregular e grão. As imagens estão em `web/static/img/*.webp`. O que é interface, como riscos, voltas e caixas, é SVG.
+Tudo o que é ilustração é um recorte: formas cheias, sem contorno, sem gradiente e sem grão. Usam-se cinco tintas, preto, branco, azul, vermelho e mostarda. O laranja é a sombra da mostarda, e o barro e o inox só aparecem na parede e no balcão. Onde duas formas escuras se tocam, separa-as um filete branco. Os traços do rosto são pretos, com 3,5 a 5 unidades numa carta de 200 por 280.
+
+É tudo SVG escrito à mão: as cartas em `web/static/js/figures.js`, as peças em `web/static/js/art.js` e os objetos em `web/static/img/*.svg`. Não entram imagens geradas nem fotografias, porque um só desenho de outra mão estraga o conjunto.
 
 Não há retângulos arredondados. O que é papel tem cantos vivos ou rasgados e o que é caneta treme. As voltas, os riscos e as caixas saem de `web/static/js/art.js`, com semente fixa para não tremerem entre estados.
 
@@ -149,13 +151,13 @@ As reações são as peças a fazer caretas, com o que se diria em voz alta: «B
 
 ## Components
 
-- **Carta:** papel creme com os naipes contados, como num baralho de café. Cada ás tem uma vista do Porto a azul: a ponte, a igreja, os Clérigos e o rabelo. As figuras são gente do café: o patrão, com boina e cachecol azul e branco; a patroa, de rolos no cabelo e avental; e o azeiteiro, de boné para trás e fato de treino.
+- **Carta:** cheia se vale pontos, só contorno se não vale nada. Cada ás tem uma vista do Porto a azul: a ponte, a igreja, os Clérigos e o rabelo. As figuras são gente do café: o patrão, com boina e cachecol azul e branco; a patroa, de rolos no cabelo e avental; e o azeiteiro, de boné para trás, palito e fato de treino.
 - **Peça:** carica com a inicial. Quando reage, a inicial dá lugar a uma cara.
 - **Papel dos riscos:** duas colunas à mão, Nós e Eles, com os pontos da mão e um risco por jogo.
 - **Guardanapo:** o convite. É o que se passa a um amigo.
 - **Talão:** o resultado da mão. Quem perde é que paga.
 - **Concertina:** quem se sentar com o nome certo não recebe carica. É um segredo e não se anuncia em lado nenhum da interface.
-- **Cartaz:** a entrada. «Há sueca», colado com fita-cola na parede, como quem anuncia caracóis.
+- **Cartaz:** a entrada. «Há suecada», colado com fita-cola na parede, como quem anuncia caracóis.
 
 ## Do's and Don'ts
 
