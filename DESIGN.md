@@ -1,15 +1,15 @@
 ---
 version: alpha
 name: Suecada, no Café do Silvareira
-description: Sueca jogada numa toalha de papel, com caneta, caricas e rolhas. Nada é interface, tudo é uma coisa que existe numa tasca.
+description: Sueca jogada numa toalha de papel, com caneta, cartas gastas e caricas. Nada é interface, tudo é uma coisa que existe numa tasca.
 colors:
   primary: "#1836A3"
-  secondary: "#8D1238"
+  secondary: "#A3182A"
   tertiary: "#FFC21A"
   neutral: "#ECECE6"
   on-primary: "#FFFFFF"
   tinta-preta: "#17171D"
-  naipe-vermelho: "#D92B1C"
+  naipe-vermelho: "#C8201C"
   papel: "#FFFFFF"
   barro: "#8A3F1C"
   caramelo: "#DB8F2B"
@@ -93,8 +93,8 @@ O nome próprio da coisa é o efémero. No fim, a toalha de papel vai para o lix
 
 As duas personagens da mesa são as duplas:
 
-- **Nós somos as caricas.** Azuis, de bordo dentado, escritas a caneta azul.
-- **Eles são as rolhas.** Redondas, manchadas de tinto, escritas cor de vinho.
+- **Nós somos as caricas azuis**, escritas a caneta azul.
+- **Eles são as caricas vermelhas**, escritas a caneta vermelha. A palavra «parceiro» ou «adversário» acompanha sempre a cor.
 
 A diferença vê-se pela forma, pela cor e pela palavra, e por isso não depende de distinguir cores.
 
@@ -103,7 +103,7 @@ A diferença vê-se pela forma, pela cor e pela palavra, e por isso não depende
 - **Caneta azul** (`primary`): a esferográfica. É a nossa dupla e tudo o que se pode carregar.
 - **Tinto** (`secondary`): a mancha do vinho. É só da outra dupla.
 - **Mostarda** (`tertiary`): só dentro das cartas e nos objetos. Nunca em botões nem em texto.
-- **Toalha** (`neutral`): branco frio de papel barato, nunca creme.
+- **Toalha** (`neutral`): branco frio de papel barato. O creme é só do papel das cartas, para se destacarem dela.
 - **Vermelho de naipe** (`naipe-vermelho`): laranja de tinta de baralho, longe do tinto para não se confundir com uma dupla.
 - **Barro, caramelo e inox**: a parede de azulejo dos anos 70 e o balcão. Só na entrada.
 
@@ -121,7 +121,7 @@ Deitado, no telemóvel, os apontamentos passam para os lados e a vaza fica com a
 
 ## Elevation & Depth
 
-Só os objetos têm sombra: cartas, caricas, rolhas, guardanapo e talão. A caneta não tem sombra, porque está no papel. A luz vem sempre de cima, à esquerda.
+Só os objetos têm sombra: cartas, caricas, guardanapo e talão. A caneta não tem sombra, porque está no papel. A luz vem sempre de cima, à esquerda.
 
 ## Shapes
 
@@ -149,12 +149,12 @@ As reações são as peças a fazer caretas, com o que se diria em voz alta: «B
 
 ## Components
 
-- **Carta:** cheia se vale pontos, só contorno se não vale nada. As figuras são gente do café: o patrão, com boina e cachecol azul e branco; a patroa, de permanente e avental florido; e o azeiteiro, de gel, fato de treino e chaves do Golf.
-- **Peça:** carica ou rolha com a inicial. Reage com uma cara desenhada.
+- **Carta:** papel creme com os naipes contados, como num baralho de café. Cada ás tem uma vista do Porto a azul: a ponte, a igreja, os Clérigos e o rabelo. As figuras são gente do café: o patrão, com boina e cachecol azul e branco; a patroa, de rolos no cabelo e avental; e o azeiteiro, de boné para trás e fato de treino.
+- **Peça:** carica com a inicial. Quando reage, a inicial dá lugar a uma cara.
 - **Papel dos riscos:** duas colunas à mão, Nós e Eles, com os pontos da mão e um risco por jogo.
 - **Guardanapo:** o convite. É o que se passa a um amigo.
 - **Talão:** o resultado da mão. Quem perde é que paga.
-- **Concertina:** quem se sentar com o nome certo não recebe carica nem rolha. É um segredo e não se anuncia em lado nenhum da interface.
+- **Concertina:** quem se sentar com o nome certo não recebe carica. É um segredo e não se anuncia em lado nenhum da interface.
 - **Cartaz:** a entrada. «Há sueca», colado com fita-cola na parede, como quem anuncia caracóis.
 
 ## Do's and Don'ts

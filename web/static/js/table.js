@@ -64,7 +64,7 @@ export class Table {
     plate.append(name, badge);
     const pos = Number(node.dataset.pos);
     node.classList.add(pos % 2 ? 'team-them' : 'team-us');
-    const piece = el('div', 'piece'); // Carica ou rolha, com o leque de cartas por trás
+    const piece = el('div', 'piece'); // A carica, com o leque de cartas por trás
     const fan = el('div', 'fan');
     const ring = loop(pos + 1);
     if (pos) piece.append(fan);
