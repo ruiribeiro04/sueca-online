@@ -1,6 +1,7 @@
-// Desenho das cartas em SVG, feito aqui para não depender de imagens externas.
+// As cartas são montadas em SVG a partir das gravuras de /img: os números são
+// texto, para se lerem bem em qualquer tamanho.
 
-const RED = '#d92b1c';
+const RED = '#c8201c';
 const BLACK = '#17171d';
 
 const SUITS = {
@@ -20,7 +21,7 @@ export function suitDoodle(suit) {
 const INDEX = { 'Ás': 'A', Rei: 'K', Rainha: 'Q', Valete: 'J' };
 const STRENGTH = ['2', '3', '4', '5', '6', 'Valete', 'Rainha', 'Rei', '7', 'Ás'];
 
-const PAPER = '#ffffff';
+const PAPER = '#fbf3e2';
 
 export const cardId = (c) => `${c.suit}-${c.rank}`;
 export const cardName = (c) => `${c.rank} de ${c.suit}`;
@@ -35,34 +36,56 @@ const shape = (suit, x, y, size, extra = '') =>
 
 // As figuras são a gente do café: o patrão, a patroa e o azeiteiro.
 const FIGURES = { Rei: 'rei', Rainha: 'dama', Valete: 'valete' };
-const portrait = (rank, suit) => `/img/${FIGURES[rank]}-${isRed(suit) ? 'vermelho' : 'preto'}.webp`;
+const image = (name, x, y, w, h) =>
+  `<image href="/img/${name}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>`;
+const portrait = (rank, suit) => `${FIGURES[rank]}-${isRed(suit) ? 'vermelho' : 'preto'}`;
 
-// Descarrega as figuras antes de serem precisas, para nenhuma carta aparecer vazia.
-export function loadFigures() {
-  for (const rank of Object.keys(FIGURES)) for (const suit of ['Copas', 'Paus']) new Image().src = portrait(rank, suit);
-}
+// Cada ás tem a sua vista do Porto: altura da gravura e onde cabe o naipe
+const VIEWS = {
+  Espadas: [101, 118, 106, 118], // A ponte
+  Copas: [148, 134, 82, 104], // A igreja
+  Paus: [194, 100, 146, 84], // Os Clérigos
+  Ouros: [123, 116, 94, 112], // O rabelo
+};
 
-// Lê-se de relance: cheias as que valem pontos, só contorno as que não valem nada.
-export function cardFace(card) {
-  const { suit, rank } = card;
-  const ink = isRed(suit) ? RED : BLACK;
+const [L, M, R] = [82, 121, 160];
+const PIPS = {
+  2: [[M, 82], [M, 198]],
+  3: [[M, 62], [M, 140], [M, 218]],
+  4: [[L, 82], [R, 82], [L, 198], [R, 198]],
+  5: [[L, 68], [R, 68], [M, 140], [L, 212], [R, 212]],
+  6: [[L, 62], [R, 62], [L, 140], [R, 140], [L, 218], [R, 218]],
+  7: [[L, 62], [R, 62], [M, 101], [L, 140], [R, 140], [L, 218], [R, 218]],
+};
+
+export function cardFace({ suit, rank }) {
+  const pip = (x, y, size) => image(`naipe-${SUITS[suit].id}`, x - size / 2, y - size / 2, size, size);
   const figure = rank in FIGURES;
-  const front = figure ? PAPER : ink;
-  const index = INDEX[rank] || rank;
   let art;
   if (figure) {
-    art = `<image href="${portrait(rank, suit)}" width="200" height="280"/>`;
-  } else if (rank === 'Ás') {
-    art = shape(suit, 132, 192, 222, `fill="${ink}"`);
-  } else if (rank === '7') {
-    art = `${shape(suit, 114, 178, 172, `fill="${ink}"`)}<text x="114" y="${suit === 'Copas' ? 194 : 204}" text-anchor="middle" class="big low" fill="${PAPER}">7</text>`;
+    art = image(portrait(rank, suit), 7, 7, 186, 266);
   } else {
-    art = `${shape(suit, 114, 174, 150, `fill="none" stroke="${ink}" stroke-width="1.300"`)}<text x="114" y="${suit === 'Copas' ? 192 : 202}" text-anchor="middle" class="big low" fill="${ink}">${rank}</text>`;
+    art = '<rect x="7" y="7" width="186" height="266" rx="11" fill="none" stroke="#26407f" stroke-width="1.800" stroke-opacity=".75"/>';
+    if (rank === 'Ás') {
+      const [height, x, y, size] = VIEWS[suit];
+      art += image(`as-${SUITS[suit].id}`, 8, 272 - height * 0.92, 184, height * 0.92) + pip(x, y, size);
+    } else {
+      art += PIPS[rank].map(([x, y]) => pip(x, y, 41)).join('');
+    }
   }
+  const index = figure ? shape(suit, 37, 90, 34, `fill="${PAPER}"`) : pip(36, 88, 36);
   return `<svg class="card-face" viewBox="0 0 200 280" aria-hidden="true">
-    <path d="M0 0H200V280H0Z" fill="${PAPER}"/>${art}
-    <text x="34" y="58" text-anchor="middle" class="index" fill="${front}">${index}</text>${shape(suit, 34, 84, 34, `fill="${front}"`)}
+    ${image('papel-carta', 0, 0, 200, 280)}${art}
+    <text x="37" y="63" text-anchor="middle" class="index" fill="${figure ? PAPER : isRed(suit) ? RED : BLACK}">${INDEX[rank] || rank}</text>${index}
   </svg>`;
+}
+
+// Descarrega as gravuras antes de serem precisas, para nenhuma carta aparecer vazia.
+export function loadCards() {
+  const names = ['papel-carta', 'costas-azul', 'costas-vermelha'];
+  for (const { id } of Object.values(SUITS)) names.push(`naipe-${id}`, `as-${id}`);
+  for (const rank of Object.keys(FIGURES)) names.push(portrait(rank, 'Copas'), portrait(rank, 'Paus'));
+  for (const name of names) new Image().src = `/img/${name}.webp`;
 }
 
 // Naipes de cores alternadas, trunfo à direita, cartas por ordem de força.

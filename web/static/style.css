@@ -5,7 +5,7 @@
 
 :root {
   --us: #1836a3;
-  --them: #8d1238;
+  --them: #a3182a;
   --ink: #17171d;
   --pencil: #55555c;
   --cloth: #ecece6;
@@ -47,7 +47,7 @@ button { cursor: pointer; touch-action: manipulation; }
 }
 .btn.primary { color: #fff; border-image-source: url("/img/fill-blue.svg"); border-image-slice: 14 fill; }
 .btn.danger { color: #fff; border-image-source: url("/img/fill-red.svg"); border-image-slice: 14 fill; }
-.btn.big { min-height: 66px; font-size: 38px; }
+.btn.big { min-height: 66px; font: 34px Tabuleta, Impact, sans-serif; }
 .btn:active:not(:disabled) { transform: rotate(-.7deg) scale(.98); }
 .btn:disabled { opacity: .45; cursor: default; }
 .btn.busy { animation: wait .5s steps(2) infinite alternate; }
@@ -66,25 +66,20 @@ button { cursor: pointer; touch-action: manipulation; }
 /* --- Cartas e peças --- */
 .card { width: var(--w, var(--card-w)); aspect-ratio: 5 / 7; border-radius: 6%/4.3%; box-shadow: 0 0 0 1px #17171d1f, 1px 3px 6px #17171d4d; }
 .card-face { display: block; width: 100%; height: 100%; border-radius: inherit; }
-.index, .big, .letter, .title text { font-family: Tabuleta, Impact, sans-serif; }
+.index, .letter, .title text { font-family: Tabuleta, Impact, sans-serif; }
 .card-face .index { font-size: 56px; }
-.card-face .big { font-size: 74px; }
 .suit { width: 1em; height: 1em; vertical-align: -.1em; fill: var(--ink); }
-.suit.red { fill: #d92b1c; }
+.suit.red { fill: #c8201c; }
 .token { display: block; width: var(--av); height: var(--av); overflow: visible; filter: drop-shadow(1px 3px 2px #17171d55); }
 .token .letter { font-size: 44px; }
-.concertina.play .left { animation: squeeze .28s ease-in-out 4 alternate; }
-.concertina.play .right { animation: squeeze2 .28s ease-in-out 4 alternate; }
-.concertina.play .bellows { animation: bellows .28s ease-in-out 4 alternate; transform-origin: 50px 50px; }
-@keyframes squeeze { to { transform: translateX(-13px); } }
-@keyframes squeeze2 { to { transform: translateX(13px); } }
-@keyframes bellows { to { transform: scaleX(1.75); } }
+.concertina.play image { transform-origin: 50px 50px; animation: squeeze .3s ease-in-out 7 alternate; }
+@keyframes squeeze { from { transform: scaleX(.86); } to { transform: scaleX(1.22) rotate(5deg); } }
 
 /* --- Entrada: o cartaz colado na parede do café --- */
 .home {
   position: relative; min-height: 100dvh; overflow: hidden; padding: 1.4rem 1rem 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
-  background: linear-gradient(#2a120600 55%, #2a120659), url("/img/tile.svg") center top / 96px;
+  background: linear-gradient(#2a120600 55%, #2a120659), url("/img/azulejo.webp") center top / 96px;
 }
 .poster {
   position: relative; width: 100%; max-width: 420px; padding: 1.5rem 1.5rem 1.1rem; rotate: -1.2deg;
@@ -114,16 +109,19 @@ button { cursor: pointer; touch-action: manipulation; }
 .counter img { height: 100%; margin-bottom: 12px; }
 .counter img:first-child { height: 74%; }
 .counter .santa { margin-right: 5vw; }
+.counter .lunch { display: none; }
 .busker { --av: clamp(76px, 14dvh, 120px); align-self: flex-end; margin-bottom: 8px; }
 
 /* O que está pregado à parede só se vê onde há parede */
 .wall { display: none; }
 @media (min-width: 1000px) and (min-height: 600px) {
-  .wall { display: block; }
+  .wall { display: block; position: absolute; inset: 0; background: url("/img/bandeirinhas.webp") center -4px / 300px repeat-x; }
+  .poster, .counter { z-index: 1; }
+  .counter .lunch { display: block; height: 62%; margin-left: 4vw; }
   .wall > * { position: absolute; filter: drop-shadow(2px 6px 6px #2a120680); }
-  .pennant { left: calc(50% - 455px); top: 5%; width: 130px; rotate: 2deg; }
-  .calendar { left: calc(50% - 480px); top: 41%; width: 205px; rotate: -2deg; }
-  .menu { left: calc(50% + 255px); top: 14%; width: 220px; padding: 1.2rem 1rem 1rem; background: #fff; color: var(--ink); font-size: 32px; line-height: 1.15; text-align: center; rotate: 2.5deg; }
+  .scarf { left: calc(50% - 505px); top: 17%; width: 250px; rotate: -3deg; }
+  .calendar { left: calc(50% - 480px); top: 36%; width: 215px; rotate: 1.5deg; }
+  .menu { left: calc(50% + 255px); top: 17%; width: 220px; padding: 1.2rem 1rem 1rem; background: #fff; color: var(--ink); font-size: 32px; line-height: 1.15; text-align: center; rotate: 2.5deg; }
   .menu::before { content: ""; position: absolute; left: 50%; top: -14px; width: 84px; height: 28px; translate: -50% 0; background: #e9dfa9cc; }
   .menu b { display: block; margin-bottom: .1em; color: var(--them); font-size: 50px; line-height: 1; }
   .menu em { display: block; margin-top: .5em; color: var(--us); font-style: normal; font-size: 28px; }
@@ -133,7 +131,7 @@ button { cursor: pointer; touch-action: manipulation; }
 .lobby { min-height: 100dvh; padding: .4rem 1rem calc(1rem + var(--safe-b)); display: flex; flex-direction: column; align-items: center; gap: .6rem; }
 .lobby > * { width: 100%; max-width: 480px; }
 .lobby > .words { justify-content: flex-end; }
-.places { position: relative; flex: 1 0 310px; max-height: 420px; --av: 74px; background: url("/img/stain.svg") calc(100% + 34px) 104% / 150px no-repeat; }
+.places { position: relative; flex: 1 0 310px; max-height: 420px; --av: 74px; background: url("/img/mancha.webp") calc(100% + 34px) 138% / 150px no-repeat; }
 .places h2 { position: absolute; inset: 0; display: grid; place-content: center; padding: 0 28%; text-align: center; font-size: 38px; line-height: .95; }
 .chair { position: absolute; width: 27%; display: grid; justify-items: center; gap: .25rem; padding: 0; border: 0; background: none; text-align: center; color: var(--team); line-height: 1; }
 .chair div { min-width: 0; max-width: 100%; }
@@ -220,10 +218,10 @@ button { cursor: pointer; touch-action: manipulation; }
 .pos-2 .fan { --turn: 180deg; }
 .pos-3 .fan { --turn: 90deg; }
 .fan i {
-  position: absolute; left: -10px; top: -14px; width: 20px; height: 28px; background: url("/img/back-red.svg") center / 100% 100%; box-shadow: 0 0 1px #17171d99;
+  position: absolute; left: -10px; top: -14px; width: 20px; height: 28px; background: url("/img/costas-vermelha.webp") center / 100% 100%; box-shadow: 0 0 1px #17171d99;
   transform: rotate(calc((var(--i) - (var(--n) - 1) / 2) * 11deg)) translateY(calc(var(--av) * -.5 - 7px));
 }
-.team-us .fan i { background-image: url("/img/back.svg"); }
+.team-us .fan i { background-image: url("/img/costas-azul.webp"); }
 .pos-2 { top: .3rem; left: 50%; translate: -50% 0; grid-template-columns: auto auto; column-gap: .7rem; align-items: center; }
 /* O trunfo do parceiro fica no sítio do apontamento, que passa a sobrar */
 .pos-2 .shown { position: absolute; right: calc(100% + 1.1rem); top: 0; margin: 0; }
@@ -341,7 +339,6 @@ button { cursor: pointer; touch-action: manipulation; }
 @media (min-width: 900px) and (min-height: 600px) {
   body { font-size: 26px; }
   .bar, .table, .me { max-width: 980px; }
-  .game { background: url("/img/tremocos.webp") max(-120px, 50vw - 720px) 84% / 210px no-repeat, url("/img/cafe.webp") min(100vw - 90px, 50vw + 520px) 12% / 200px no-repeat, url("/img/stain.svg") 71% 34% / 210px no-repeat, linear-gradient(90deg, transparent calc(50% - 26px), #0000000d calc(50% - 1px), #fffc 50%, transparent calc(50% + 22px)), linear-gradient(transparent calc(46% - 26px), #0000000d calc(46% - 1px), #fffc 46%, transparent calc(46% + 22px)), url("/img/paper.svg"), var(--cloth); }
   .score { width: 210px; height: 100px; }
   .team { grid-template-rows: 30px 1fr; padding-left: .8rem; }
   .team-name { font-size: 28px; }
@@ -354,6 +351,21 @@ button { cursor: pointer; touch-action: manipulation; }
   .status.mine { font-size: 42px; padding-inline: 1rem; }
   .fan i { width: 26px; height: 36px; left: -13px; top: -18px; }
   .places { --av: 84px; }
+}
+
+/* Onde há mesa à volta, o papel fica por cima da toalha aos quadrados */
+@media (min-width: 760px) and (min-height: 600px) {
+  .lobby, .game { position: relative; isolation: isolate; overflow: hidden; background: url("/img/quadrados.webp") center top / 84px; }
+  .lobby::before, .game::before, .game::after { content: ""; position: absolute; inset: 0; z-index: -1; }
+  .lobby::before, .game::before {
+    inset-inline: calc(50% - var(--paper) / 2); box-shadow: 0 0 14px #17171d73;
+    background: linear-gradient(90deg, transparent calc(50% - 26px), #0000000d calc(50% - 1px), #fffc 50%, transparent calc(50% + 22px)), linear-gradient(transparent calc(46% - 26px), #0000000d calc(46% - 1px), #fffc 46%, transparent calc(46% + 22px)), url("/img/paper.svg"), var(--cloth);
+  }
+  .lobby { --paper: 580px; }
+  .game { --paper: min(100vw - 56px, 1050px); }
+}
+@media (min-width: 1200px) and (min-height: 600px) {
+  .game::after { background: url("/img/francesinha.webp") max(-150px, 50vw - 810px) 88% / 290px no-repeat, url("/img/cafe.webp") min(100vw - 100px, 50vw + 540px) 10% / 210px no-repeat, url("/img/tremocos.webp") min(100vw - 90px, 50vw + 550px) 78% / 190px no-repeat, url("/img/mancha.webp") 70% 34% / 190px no-repeat; }
 }
 
 /* --- Ecrãs estreitos --- */
@@ -403,7 +415,7 @@ button { cursor: pointer; touch-action: manipulation; }
   .my-trump:not(:empty)::before { display: none; }
   .trick { top: 60%; --w: min(16cqw, 29cqh); }
   .slot-0 { transform: translate(0, 24%) rotate(-2deg); }
-  .slot-1 { transform: translate(84%, 4%) rotate(4deg); }
+  .slot-1 { transform: translate(70%, 4%) rotate(4deg); }
   .slot-2 { transform: translate(0, -20%) rotate(3deg); }
   .slot-3 { transform: translate(-84%, 4%) rotate(-5deg); }
   .panel { width: min(92vw, 560px); display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.4rem; align-content: start; padding-block: .7rem 1.2rem; }
