@@ -101,4 +101,4 @@ Os testes incluem partidas completas com quatro clientes WebSocket.
 
 ## Licenças
 
-O código segue a [LICENSE](LICENSE). O tipo de letra Abril Fatface é da TypeTogether, sob a [SIL Open Font License](web/static/fonts/OFL.txt).
+O código segue a [LICENSE](LICENSE). As letras Rammetto One, Covered By Your Grace e Sometype Mono usam a [SIL Open Font License](web/static/fonts/).

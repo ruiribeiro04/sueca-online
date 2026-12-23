@@ -1,4 +1,4 @@
-import { cardFace, installSprite } from './cards.js';
+import { isChico, longestWord, loops, svg, token } from './art.js';
 import { CLOSE, Connection } from './net.js';
 import * as sound from './sound.js';
 import { Table } from './table.js';
@@ -98,13 +98,14 @@ function goHome(error = '', { keepLink = true } = {}) {
   releaseWakeLock();
 
   const invited = Boolean(linkCode());
-  $('home-lead').textContent = invited ? 'Guardaram-te um lugar à mesa.' : 'Entras, escolhes um nome e jogas.';
+  $('home-lead').textContent = invited ? 'Guardaram-te um lugar à mesa.' : 'Falta gente para a mesa. Puxa uma cadeira.';
   $('join').textContent = invited ? 'Sentar-me' : 'Jogar';
   $('create').hidden = invited;
   $('home-error').textContent = error;
   $('home-error').hidden = !error;
   $('name').value = session.name;
-  document.title = 'Sueca';
+  document.title = 'Suecada';
+  greet();
   busy(false);
   show('home');
   if (!matchMedia('(pointer: coarse)').matches) $('name').focus();
@@ -176,6 +177,7 @@ function render(next) {
     if (before?.game) {
       table.reset();
       for (const d of document.querySelectorAll('dialog[open]')) d.close();
+      ripCloth();
     }
     renderLobby(next, before);
     show('lobby');
@@ -185,12 +187,13 @@ function render(next) {
 
 function renderTitle(s) {
   if (s.game && s.phase === 'PLAYING' && s.game.turn === s.you) document.title = '● É a tua vez';
-  else if (s.game) document.title = 'Sueca';
+  else if (s.game) document.title = 'Suecada';
   else document.title = `${s.players.filter(Boolean).length}/4 à mesa`;
 }
 
 function renderLobby(s, before) {
   const seated = s.players.filter(Boolean);
+  const was = before && !before.game ? before.players : s.players;
   const missing = 4 - seated.length;
   const away = seated.find((p) => !p.connected);
   if (before && !before.game && seated.length > before.players.filter(Boolean).length) sound.play('join');
@@ -199,12 +202,12 @@ function renderLobby(s, before) {
   if (s.phase === 'STARTING') {
     const end = performance.now() + s.timer.leftMs;
     const tick = () => {
-      $('lobby-title').textContent = `Mesa cheia. Começa em ${Math.max(1, Math.ceil((end - performance.now()) / 1000))}`;
+      $('lobby-title').textContent = `Começa em ${Math.max(1, Math.ceil((end - performance.now()) / 1000))}`;
     };
     tick();
     countdown = setInterval(tick, 200);
   } else if (missing) {
-    $('lobby-title').textContent = missing === 1 ? 'Falta 1 jogador' : `Faltam ${missing} jogadores`;
+    $('lobby-title').textContent = missing === 1 ? 'Só falta um' : `Faltam ${missing} à mesa`;
   } else {
     $('lobby-title').textContent = `À espera que ${away.name} volte`;
   }
@@ -218,40 +221,56 @@ function renderLobby(s, before) {
   $('open-hint').textContent = s.open
     ? 'Quem carregar em «Jogar» pode ocupar um lugar vago.'
     : 'Só entra quem tiver o link.';
-  $('teams').replaceChildren(...[s.you % 2, 1 - (s.you % 2)].map((team, i) => renderTeam(s, team, i === 0)));
+  $('chairs').replaceChildren(...[2, 3, 1, 0].map((pos) => {
+    const seat = (s.you + pos) % 4;
+    return renderChair(s, seat, pos, s.players[seat]?.name !== was[seat]?.name);
+  }));
 }
 
-function renderTeam(s, team, mine) {
-  const box = document.createElement('div');
-  box.className = `duo ${mine ? 'us' : 'them'}`;
-  const title = document.createElement('h3');
-  title.textContent = mine ? 'A tua dupla' : 'Adversários';
-  box.append(title);
-  for (const seat of [team, team + 2]) {
-    const p = s.players[seat];
-    if (!p && !mine && s.phase === 'LOBBY') {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'chair free';
-      b.textContent = 'Mudar para aqui';
-      b.addEventListener('click', () => connection.send('CHANGE_SEAT', { seat }));
-      box.append(b);
-      continue;
-    }
-    const chair = document.createElement('div');
-    chair.className = `chair ${p ? (p.connected ? 'taken' : 'away') : 'empty'}`;
-    chair.textContent = p ? p.name : 'Lugar vago';
-    if (seat === s.you) chair.append(tag('tu'));
-    else if (p && !p.connected) chair.append(tag('sem rede'));
-    box.append(chair);
+// O jogo acabou: arranca-se a toalha, com os riscos e tudo, e põe-se outra.
+function ripCloth() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  sound.play('rip');
+  const edge = Array.from({ length: 15 }, (_, i) => [50 + (i % 2 ? 2.5 : -2.5) + Math.random() * 3, (i / 14) * 100]);
+  const points = (list) => `polygon(${list.map(([x, y]) => `${x}% ${y}%`).join(',')})`;
+  for (const side of [-1, 1]) {
+    const half = document.createElement('div');
+    half.className = 'rip';
+    half.style.clipPath = points([[side < 0 ? 0 : 100, 0], ...edge, [side < 0 ? 0 : 100, 100]]);
+    document.body.append(half);
+    half.animate(
+      [{ transform: 'none' }, { transform: `translate(${side * 3}%, 1%) rotate(${side}deg)`, offset: 0.3 }, { transform: `translate(${side * 75}%, 60%) rotate(${side * 38}deg)` }],
+      { duration: 850, easing: 'cubic-bezier(.5,0,.8,.6)', fill: 'forwards' },
+    ).onfinish = () => half.remove();
   }
-  return box;
 }
 
-function tag(text) {
-  const t = document.createElement('small');
-  t.textContent = text;
-  return t;
+// Os lugares aparecem como vão ficar no jogo: nós em baixo, o parceiro em frente.
+function renderChair(s, seat, pos, fresh) {
+  const p = s.players[seat];
+  const mine = pos % 2 === 0;
+  const canMove = !p && !mine && s.phase === 'LOBBY';
+  const chair = document.createElement(canMove ? 'button' : 'div');
+  const kind = p ? (p.connected ? 'taken' : 'away') : `empty${canMove ? '' : ' wait'}`;
+  chair.className = `chair p${pos} team-${mine ? 'us' : 'them'} ${kind}${fresh && p ? ' fresh' : ''}`;
+  const name = document.createElement('span');
+  const role = document.createElement('small');
+  if (p) {
+    name.textContent = p.name;
+    name.style.setProperty('--word', longestWord(p.name));
+    role.textContent = p.connected ? ['tu', 'adversário', 'o teu parceiro', 'adversário'][pos] : 'sem rede';
+  } else {
+    name.textContent = mine ? 'O teu parceiro' : 'Sentar';
+    role.textContent = mine ? 'lugar vago' : 'mudar de dupla';
+  }
+  if (canMove) {
+    chair.type = 'button';
+    chair.addEventListener('click', () => connection.send('CHANGE_SEAT', { seat }));
+  }
+  const label = document.createElement('div');
+  label.append(name, role);
+  chair.append(p ? token({ mine, name: p.name }) : svg('0 0 100 100', `<path d="${loops(pos + 3, 1.05)}"/>`, 'vacant'), label);
+  return chair;
 }
 
 // --- Convite ---
@@ -272,7 +291,7 @@ async function copyLink() {
 
 async function shareLink() {
   try {
-    await navigator.share({ text: 'Anda jogar à sueca', url: $('link').value });
+    await navigator.share({ text: 'Anda jogar uma suecada no Café do Silvareira', url: $('link').value });
   } catch (error) {
     if (error.name !== 'AbortError') copyLink();
   }
@@ -294,22 +313,22 @@ function releaseWakeLock() {
 // --- Arranque ---
 
 function renderMute() {
-  $('mute').textContent = sound.isMuted() ? '🔇' : '🔊';
   $('mute').setAttribute('aria-pressed', String(sound.isMuted()));
-  $('mute').setAttribute('aria-label', sound.isMuted() ? 'Ligar o som' : 'Desligar o som');
+  $('mute').setAttribute('aria-label', 'Sem som');
 }
 
-installSprite($('sprite'));
-for (const card of [
-  { suit: 'Paus', rank: 'Valete' }, { suit: 'Ouros', rank: 'Rainha' },
-  { suit: 'Espadas', rank: '7' }, { suit: 'Copas', rank: 'Ás' },
-]) {
-  const node = document.createElement('div');
-  node.className = 'card';
-  node.innerHTML = cardFace(card);
-  $('home-fan').append(node);
+// Quem se apresenta com o nome certo tem música ao balcão.
+function greet(aloud = false) {
+  const here = isChico($('name').value);
+  if (here === $('busker').hasChildNodes()) return;
+  $('busker').replaceChildren(...(here ? [token({ mine: true, name: $('name').value })] : []));
+  if (!here || !aloud) return;
+  sound.unlock();
+  setTimeout(() => sound.play('concertina'), 80);
+  $('busker').firstChild.classList.add('play');
 }
 
+$('name').addEventListener('input', () => greet(true));
 $('join-form').addEventListener('submit', (e) => { e.preventDefault(); enter(); });
 $('create').addEventListener('click', () => enter({ isPrivate: true }));
 $('copy').addEventListener('click', copyLink);
