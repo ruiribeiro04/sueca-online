@@ -216,6 +216,7 @@ button { cursor: pointer; touch-action: manipulation; }
 .partner-dealt .trump { display: none; }
 .pos-1, .pos-3 { top: max(76px, 27cqh); width: 25cqw; max-width: 170px; }
 .pos-1 .plate, .pos-3 .plate { margin-top: .4rem; }
+.pos-1 .seat-badge, .pos-3 .seat-badge { white-space: normal; }
 /* A palavra mais comprida do nome (--word) dita o tamanho da letra */
 .pos-1 .seat-name, .pos-3 .seat-name { font-size: clamp(16px, 25cqw * 2.3 / var(--word, 5), 24px); white-space: normal; line-height: .9; }
 .pos-1 { right: .2rem; }
@@ -319,7 +320,7 @@ button { cursor: pointer; touch-action: manipulation; }
 .sheet th:last-child { font-size: 16px; }
 .sheet .btn { width: 100%; font-family: Caneta, cursive; }
 .sheet .row { display: flex; gap: .6rem; }
-.last-cards { display: flex; justify-content: center; gap: .7rem; --w: min(17.5vw, 78px); margin: 1rem 0; }
+.last-cards { display: flex; justify-content: center; gap: .5rem; --w: min(16vw, 78px); margin: 1rem -.6rem; }
 .last-cards figcaption { margin-top: .5rem; text-align: center; color: var(--team); font-size: 23px; line-height: 1; max-width: var(--w); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* --- Mesa grande: há espaço para o que se come e bebe --- */
