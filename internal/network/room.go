@@ -321,6 +321,9 @@ func (r *room) view(you int) StatePayload {
 		}
 		if r.match != nil {
 			v.Cards = len(r.match.Hands[i])
+			if r.match.TrumpUp && r.match.Dealer == i {
+				v.Cards--
+			}
 		}
 		s.Players[i] = v
 	}
@@ -334,7 +337,7 @@ func (r *room) view(you int) StatePayload {
 		hand[i] = HandCard{Card: c, Playable: myTurn && m.CanPlay(you, c)}
 	}
 	s.Game = &GameView{
-		Hand: hand, Trump: m.Trump, Dealer: m.Dealer, Turn: m.Turn,
+		Hand: hand, Trump: m.Trump, TrumpUp: m.TrumpUp, Dealer: m.Dealer, Turn: m.Turn,
 		Trick: m.Trick, TrickWinner: engine.NoWinner, LastTrick: m.LastTrick,
 		Points: m.Points, Games: m.Games, Carry: m.Carry, HandNo: m.HandNo, Result: m.Result,
 	}

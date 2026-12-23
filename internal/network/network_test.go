@@ -185,6 +185,15 @@ func TestStateHidesOtherHands(t *testing.T) {
 		if n := strings.Count(string(b.raw), `"suit"`); n != 11 {
 			t.Fatalf("a mensagem tem %d cartas, devia ter 11", n)
 		}
+		for seat, p := range s.Players {
+			want := 10
+			if seat == s.Game.Dealer {
+				want = 9 // e o trunfo virado na mesa
+			}
+			if p.Cards != want || !s.Game.TrumpUp {
+				t.Fatalf("lugar %d: %d cartas na mão, esperava %d", seat, p.Cards, want)
+			}
+		}
 		for _, c := range s.Game.Hand {
 			hands[string(c.Suit)+string(c.Rank)]++
 		}

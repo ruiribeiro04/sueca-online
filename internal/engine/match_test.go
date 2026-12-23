@@ -109,6 +109,29 @@ func TestTrickFlow(t *testing.T) {
 	}
 }
 
+func TestTrumpStaysUpUntilPlayed(t *testing.T) {
+	m := fixedMatch()
+	m.TrumpUp = true
+	mustPlay(t, m, 0, models.Ouros, models.Ace)
+	mustPlay(t, m, 1, models.Ouros, models.King)
+	mustPlay(t, m, 2, models.Espadas, models.Two)
+	if err := m.Play(3, models.Paus, models.Four); err != ErrMustFollowSuit {
+		t.Fatal("ter o trunfo virado na mesa não dispensa de assistir")
+	}
+	mustPlay(t, m, 3, models.Ouros, models.Two)
+	m.CollectTrick()
+	if !m.TrumpUp {
+		t.Fatal("o trunfo fica virado enquanto não for jogado")
+	}
+	mustPlay(t, m, 0, models.Copas, models.Two)
+	mustPlay(t, m, 1, models.Copas, models.Ace)
+	mustPlay(t, m, 2, models.Espadas, models.Ace)
+	mustPlay(t, m, 3, models.Paus, models.Four)
+	if m.TrumpUp {
+		t.Fatal("depois de jogado, o trunfo sai da mesa")
+	}
+}
+
 func TestScoreHand(t *testing.T) {
 	m := &Match{Points: [2]int{60, 60}}
 	m.scoreHand()

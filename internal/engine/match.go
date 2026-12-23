@@ -46,6 +46,7 @@ type Match struct {
 	Dealer    int
 	Turn      int
 	Trump     models.Card // Carta virada, pertence a quem deu
+	TrumpUp   bool        // A carta de trunfo ainda está virada na mesa, à frente de quem deu
 	Hands     [Seats][]models.Card
 	Trick     []PlayedCard
 	LastTrick []PlayedCard
@@ -80,7 +81,9 @@ func newMatchWithDealer(dealer int) *Match {
 }
 
 // deal distribui um baralho já baralhado e prepara a primeira vaza.
-// Quem deu fica com a carta de trunfo; sai o jogador à sua direita.
+// Quem deu fica com 9 cartas na mão e o trunfo virado à sua frente. A carta é
+// sua e conta para assistir, por isso continua em Hands até ser jogada.
+// Sai o jogador à sua direita.
 func (m *Match) deal(dealer int, deck []models.Card) {
 	seat := dealer
 	for i := 0; i < Seats; i++ {
@@ -91,6 +94,7 @@ func (m *Match) deal(dealer int, deck []models.Card) {
 	}
 	m.Dealer = dealer
 	m.Trump = deck[0]
+	m.TrumpUp = true
 	m.Turn = next(dealer)
 	m.Trick = nil
 	m.LastTrick = nil
@@ -134,6 +138,9 @@ func (m *Match) Play(seat int, suit models.Suit, rank models.Rank) error {
 
 	m.Hands[seat] = append(hand[:index], hand[index+1:]...)
 	m.Trick = append(m.Trick, PlayedCard{Seat: seat, Card: card})
+	if card == m.Trump {
+		m.TrumpUp = false
+	}
 
 	if len(m.Trick) < cardsInTrick {
 		m.Turn = next(seat)

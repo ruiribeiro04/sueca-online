@@ -133,7 +133,7 @@ type PlayerView struct {
 	Name      string `json:"name"`
 	Connected bool   `json:"connected"`
 	GraceMs   int64  `json:"graceMs,omitempty"` // Tempo que tem para voltar
-	Cards     int    `json:"cards"`
+	Cards     int    `json:"cards"`             // Na mão, sem contar o trunfo virado na mesa
 	Ready     bool   `json:"ready"`
 }
 
@@ -159,6 +159,7 @@ type HandCard struct {
 type GameView struct {
 	Hand        []HandCard          `json:"hand"`
 	Trump       models.Card         `json:"trump"`
+	TrumpUp     bool                `json:"trumpUp"` // Virado na mesa, à frente de quem deu
 	Dealer      int                 `json:"dealer"`
 	Turn        int                 `json:"turn"`
 	Trick       []engine.PlayedCard `json:"trick"`
