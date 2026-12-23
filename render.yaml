@@ -1,0 +1,10 @@
+# Render (https://render.com): plano grátis, uma instância, HTTPS incluído.
+services:
+  - type: web
+    name: suecada
+    runtime: go
+    plan: free
+    region: frankfurt
+    buildCommand: go build -trimpath -ldflags="-s -w" -o sueca ./cmd/server
+    startCommand: ./sueca
+    healthCheckPath: /healthz

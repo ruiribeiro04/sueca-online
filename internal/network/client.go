@@ -170,6 +170,8 @@ func (c *client) handle(msg IncomingMessage) bool {
 			c.hub.emote(c, p.Emote)
 		}
 		return ok
+	case ActionPong:
+		return true
 	default:
 		return false
 	}

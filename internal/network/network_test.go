@@ -407,6 +407,16 @@ func TestSeatsAndEmotes(t *testing.T) {
 	}
 }
 
+func TestPongIsAccepted(t *testing.T) {
+	b := newTable(t, testConfig()).dial()
+	b.do(ActionPong, nil)
+	b.do(ActionJoinRoom, JoinRoomPayload{}) // Sem nome: o primeiro erro tem de ser este
+	var e ErrorPayload
+	if b.expect(TypeError, &e); e.Code != ErrBadName {
+		t.Fatalf("PONG não devia dar erro, obteve %s", e.Code)
+	}
+}
+
 func TestCleanName(t *testing.T) {
 	for in, want := range map[string]string{
 		"  Tony   Soprano ":         "Tony Soprano",

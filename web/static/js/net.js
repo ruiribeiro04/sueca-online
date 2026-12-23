@@ -62,7 +62,8 @@ export class Connection {
         this.attempts = 0;
         this.onStatus(true);
       }
-      if (message.type !== 'PING') this.onMessage(message.type, message.payload);
+      if (message.type === 'PING') this.send('PONG');
+      else this.onMessage(message.type, message.payload);
     };
     ws.onclose = (event) => { if (ws === this.ws) this.lost(event.code); };
   }

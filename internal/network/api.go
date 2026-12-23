@@ -18,6 +18,9 @@ const (
 	ActionPlayCard   ActionType = "PLAY_CARD"
 	ActionReady      ActionType = "READY"
 	ActionEmote      ActionType = "EMOTE"
+	// ActionPong responde a TypePing. Há alojamentos que adormecem o servidor se
+	// não receberem mensagens, mesmo com gente à espera numa mesa.
+	ActionPong ActionType = "PONG"
 )
 
 // IncomingMessage é o wrapper para todas as mensagens vindas do Cliente
