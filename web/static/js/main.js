@@ -1,4 +1,5 @@
 import { isChico, longestWord, loops, svg, token } from './art.js';
+import { loadFigures } from './cards.js';
 import { CLOSE, Connection } from './net.js';
 import * as sound from './sound.js';
 import { Table } from './table.js';
@@ -328,6 +329,7 @@ function greet(aloud = false) {
   $('busker').firstChild.classList.add('play');
 }
 
+loadFigures();
 $('name').addEventListener('input', () => greet(true));
 $('join-form').addEventListener('submit', (e) => { e.preventDefault(); enter(); });
 $('create').addEventListener('click', () => enter({ isPrivate: true }));

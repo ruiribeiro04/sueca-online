@@ -112,8 +112,22 @@ button { cursor: pointer; touch-action: manipulation; }
   background: linear-gradient(transparent 58%, #eef2f3 58% 61%, #aeb6ba 61% 66%, #cdd4d7 70%, #8d979c);
 }
 .counter img { height: 100%; margin-bottom: 12px; }
-.counter img:first-child { height: 82%; margin-right: 6vw; }
+.counter img:first-child { height: 74%; }
+.counter .santa { margin-right: 5vw; }
 .busker { --av: clamp(76px, 14dvh, 120px); align-self: flex-end; margin-bottom: 8px; }
+
+/* O que está pregado à parede só se vê onde há parede */
+.wall { display: none; }
+@media (min-width: 1000px) and (min-height: 600px) {
+  .wall { display: block; }
+  .wall > * { position: absolute; filter: drop-shadow(2px 6px 6px #2a120680); }
+  .pennant { left: calc(50% - 455px); top: 5%; width: 130px; rotate: 2deg; }
+  .calendar { left: calc(50% - 480px); top: 41%; width: 205px; rotate: -2deg; }
+  .menu { left: calc(50% + 255px); top: 14%; width: 220px; padding: 1.2rem 1rem 1rem; background: #fff; color: var(--ink); font-size: 32px; line-height: 1.15; text-align: center; rotate: 2.5deg; }
+  .menu::before { content: ""; position: absolute; left: 50%; top: -14px; width: 84px; height: 28px; translate: -50% 0; background: #e9dfa9cc; }
+  .menu b { display: block; margin-bottom: .1em; color: var(--them); font-size: 50px; line-height: 1; }
+  .menu em { display: block; margin-top: .5em; color: var(--us); font-style: normal; font-size: 28px; }
+}
 
 /* --- Sala de espera --- */
 .lobby { min-height: 100dvh; padding: .4rem 1rem calc(1rem + var(--safe-b)); display: flex; flex-direction: column; align-items: center; gap: .6rem; }
@@ -327,7 +341,7 @@ button { cursor: pointer; touch-action: manipulation; }
 @media (min-width: 900px) and (min-height: 600px) {
   body { font-size: 26px; }
   .bar, .table, .me { max-width: 980px; }
-  .game { background: url("/img/tremocos.svg") max(-120px, 50vw - 720px) 84% / 210px no-repeat, url("/img/bica.svg") min(100vw - 90px, 50vw + 520px) 12% / 200px no-repeat, url("/img/stain.svg") 71% 34% / 210px no-repeat, linear-gradient(90deg, transparent calc(50% - 26px), #0000000d calc(50% - 1px), #fffc 50%, transparent calc(50% + 22px)), linear-gradient(transparent calc(46% - 26px), #0000000d calc(46% - 1px), #fffc 46%, transparent calc(46% + 22px)), url("/img/paper.svg"), var(--cloth); }
+  .game { background: url("/img/tremocos.webp") max(-120px, 50vw - 720px) 84% / 210px no-repeat, url("/img/cafe.webp") min(100vw - 90px, 50vw + 520px) 12% / 200px no-repeat, url("/img/stain.svg") 71% 34% / 210px no-repeat, linear-gradient(90deg, transparent calc(50% - 26px), #0000000d calc(50% - 1px), #fffc 50%, transparent calc(50% + 22px)), linear-gradient(transparent calc(46% - 26px), #0000000d calc(46% - 1px), #fffc 46%, transparent calc(46% + 22px)), url("/img/paper.svg"), var(--cloth); }
   .score { width: 210px; height: 100px; }
   .team { grid-template-rows: 30px 1fr; padding-left: .8rem; }
   .team-name { font-size: 28px; }

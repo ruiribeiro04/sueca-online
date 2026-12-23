@@ -83,7 +83,9 @@ components:
 
 ## Overview
 
-Quatro pessoas à volta de uma mesa no Café do Silvareira, algures no Minho, com uma toalha de papel, um baralho e uma esferográfica. É esse o ecrã. Quem abre o site deve reconhecer a tasca antes de ler uma palavra, e quem joga deve sentir que está a riscar a toalha.
+Quatro pessoas à volta de uma mesa no Café do Silvareira, uma tasca rasca do Norte algures entre 1995 e 2008, com uma toalha de papel, um baralho e uma esferográfica. É esse o ecrã. Quem abre o site deve reconhecer a tasca antes de ler uma palavra, e quem joga deve sentir que está a riscar a toalha.
+
+Isto é um jogo feito por gente do Norte para gente do Norte e não um jogo sobre Portugal para mostrar a turistas. A tasca ainda tem o calendário da oficina na parede, a Nossa Senhora ao balcão e uma folha a dizer «Diárias 5€».
 
 **A regra que decide tudo:** se não existe em cima de uma mesa de tasca, não existe no jogo. Um ícone de altifalante não existe numa mesa. A palavra «som» escrita e riscada existe.
 
@@ -123,6 +125,8 @@ Só os objetos têm sombra: cartas, caricas, rolhas, guardanapo e talão. A cane
 
 ## Shapes
 
+Tudo o que é ilustração parece impresso numa caixa de fósforos dos anos 60 ou 70: contorno preto grosso, formas recortadas, poucas tintas, bordo irregular e grão. As imagens estão em `web/static/img/*.webp`. O que é interface, como riscos, voltas e caixas, é SVG.
+
 Não há retângulos arredondados. O que é papel tem cantos vivos ou rasgados e o que é caneta treme. As voltas, os riscos e as caixas saem de `web/static/js/art.js`, com semente fixa para não tremerem entre estados.
 
 ## Motion & Micro-interaction
@@ -139,13 +143,13 @@ Com movimento reduzido, tudo isto aparece já no lugar.
 
 ## Voice & Content Strategy
 
-Português de Portugal, tratamento por tu, frases que se dizem à mesa. Os botões dizem o que fazem: «Copiar link», «Sair». A piada fica no cenário e nunca na instrução.
+Português do Norte, tratamento por tu, frases que se dizem à mesa. Pedem-se finos e minis, nunca imperiais. Os botões dizem o que fazem: «Copiar link», «Sair». A piada fica no cenário e nunca na instrução.
 
-As reações são as peças a fazer caretas, com o que se diria em voz alta: «Boa!», «Joga lá isso!», «Ma che?!».
+As reações são as peças a fazer caretas, com o que se diria em voz alta: «Boa, carago!», «Joga lá isso!», «Toma lá, morcão!».
 
 ## Components
 
-- **Carta:** cheia se vale pontos, só contorno se não vale nada. As figuras são gente da tasca: o chefe, a fadista e o empregado.
+- **Carta:** cheia se vale pontos, só contorno se não vale nada. As figuras são gente do café: o patrão, com boina e cachecol azul e branco; a patroa, de permanente e avental florido; e o azeiteiro, de gel, fato de treino e chaves do Golf.
 - **Peça:** carica ou rolha com a inicial. Reage com uma cara desenhada.
 - **Papel dos riscos:** duas colunas à mão, Nós e Eles, com os pontos da mão e um risco por jogo.
 - **Guardanapo:** o convite. É o que se passa a um amigo.
@@ -156,9 +160,11 @@ As reações são as peças a fazer caretas, com o que se diria em voz alta: «B
 ## Do's and Don'ts
 
 - Usar palavras à caneta em vez de ícones.
-- Desenhar em SVG tudo o que se vê, para ficar igual em todos os telemóveis.
+- Desenhar tudo o que se vê, para ficar igual em todos os telemóveis.
+- Usar cores e objetos do Norte sem emblemas, logótipos ou marcas de ninguém.
 - Manter 44 px de área de toque, mesmo quando o que se vê é só uma palavra.
 - Nunca usar emojis, do sistema ou de biblioteca.
+- Nunca usar galos de Barcelos, sardinhas, elétricos ou fadistas de postal.
 - Nunca usar pano verde, dourado de casino, madeira a imitar mesa de póquer ou creme com serifas.
 - Nunca pôr texto dentro de cápsulas ou cartões iguais uns aos outros.
 - Nunca separar informação com pontos ao meio nem escrever etiquetas em maiúsculas.
