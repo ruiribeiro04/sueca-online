@@ -3,81 +3,98 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0e2f26">
-  <meta property="og:title" content="Anda jogar à sueca">
-  <meta property="og:description" content="Escolhe um nome e senta-te. Sem contas.">
-  <title>Sueca</title>
+  <meta name="theme-color" content="#ecece6">
+  <meta property="og:title" content="Suecada no Café do Silvareira">
+  <meta property="og:description" content="Falta gente para a mesa. Escolhe um nome e senta-te, sem contas.">
+  <title>Suecada</title>
   <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/abril-fatface.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/covered-by-your-grace.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/rammetto-one.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/js/main.js"></script>
 </head>
 <body>
   <noscript><p class="noscript">A sueca precisa de JavaScript. No Tor Browser, usa o nível de segurança «Padrão» para este site.</p></noscript>
-  <div id="sprite" hidden></div>
 
   <main id="home" class="screen home" hidden>
-    <div class="home-fan" id="home-fan" aria-hidden="true"></div>
-    <h1>Sueca</h1>
-    <form id="join-form" autocomplete="off">
+    <div class="poster">
+      <h1 aria-label="Há suecada no Café do Silvareira">
+        <span class="ha">Há</span>
+        <svg class="title" viewBox="0 0 600 128" aria-hidden="true">
+          <defs><pattern id="biro" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 2.200H7M0 5.400H7" stroke="#1836a3" stroke-width="2.300"/></pattern></defs>
+          <text x="300" y="104" text-anchor="middle" textLength="584" lengthAdjust="spacingAndGlyphs">Suecada</text>
+        </svg>
+        <span class="onde">no Café do Silvareira</span>
+      </h1>
       <p id="home-lead" class="lead"></p>
-      <p id="home-error" class="form-error" role="alert" hidden></p>
-      <label for="name">O teu nome</label>
-      <input id="name" name="name" maxlength="14" required autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go">
-      <button id="join" class="btn primary big" type="submit">Jogar</button>
-      <button id="create" class="btn quiet" type="button">Criar mesa só para amigos</button>
-    </form>
-    <p class="fineprint">Sem contas nem registos. Quando sais, desaparece tudo.
-      <button class="link" type="button" data-open="rules">Como se joga</button></p>
+      <form id="join-form" autocomplete="off">
+        <p id="home-error" class="form-error" role="alert" hidden></p>
+        <label for="name">Como te chamas?</label>
+        <input id="name" name="name" maxlength="14" required autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go">
+        <button id="join" class="btn primary big" type="submit">Jogar</button>
+        <button id="create" class="btn" type="button">Mesa só para amigos</button>
+      </form>
+      <p class="fineprint">Sem contas nem registos. No fim, a toalha vai para o lixo.
+        <button class="link" type="button" data-open="rules">Como se joga</button></p>
+    </div>
+    <div class="counter" aria-hidden="true">
+      <img src="/img/guardanapos.svg" alt=""><i id="busker" class="busker"></i><img src="/img/imperial.svg" alt=""><img src="/img/imperial.svg" alt="">
+    </div>
   </main>
 
-  <main id="lobby" class="screen lobby" hidden>
+  <main id="lobby" class="screen lobby cloth" hidden>
+    <div class="words">
+      <button class="word" type="button" data-open="rules">regras</button>
+      <button class="word" type="button" data-leave>sair</button>
+    </div>
     <p id="lobby-notice" class="notice" role="status" hidden></p>
-    <h2 id="lobby-title" aria-live="polite"></h2>
-    <section id="invite" class="invite" aria-label="Convidar amigos">
+    <section class="places" aria-label="Lugares à mesa">
+      <h2 id="lobby-title" aria-live="polite"></h2>
+      <div id="chairs" class="chairs"></div>
+    </section>
+    <section id="invite" class="napkin" aria-label="Convidar amigos">
+      <h3>Passa este guardanapo aos amigos</h3>
       <input id="link" readonly aria-label="Link da mesa">
       <div class="invite-actions">
         <button id="share" class="btn primary" type="button">Partilhar link</button>
         <button id="copy" class="btn primary" type="button">Copiar link</button>
       </div>
+      <label class="tick"><input id="open" type="checkbox"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 8L33 6L34 34L7 35L6 7"/><path class="on" pathLength="1" d="M11 20L19 29L38 3"/></svg>
+        <span><b>Deixar sentar desconhecidos</b><small id="open-hint"></small></span></label>
+      <p class="thanks" aria-hidden="true">Obrigado pela sua visita</p>
     </section>
-    <section class="teams" id="teams" aria-label="Duplas"></section>
-    <label class="switch"><input id="open" type="checkbox" role="switch"><span class="track"></span>
-      <span><b>Aceitar desconhecidos</b><small id="open-hint"></small></span></label>
-    <div class="lobby-foot">
-      <button class="btn quiet" type="button" data-open="rules">Como se joga</button>
-      <button class="btn quiet" type="button" data-leave>Sair da mesa</button>
-    </div>
   </main>
 
-  <main id="game" class="screen game" hidden>
+  <main id="game" class="screen game cloth" hidden>
     <header class="bar">
       <div class="score" id="score"></div>
-      <div class="tools">
-        <button id="mute" class="tool icon" type="button" aria-label="Som" aria-pressed="false"></button>
-        <button class="tool icon" type="button" data-open="rules" aria-label="Como se joga">?</button>
-        <button class="tool" type="button" data-leave>Sair</button>
+      <div class="words">
+        <button id="mute" class="word" type="button">som</button>
+        <button class="word" type="button" data-open="rules">regras</button>
+        <button class="word" type="button" data-leave>sair</button>
       </div>
     </header>
     <div class="table" id="table">
+      <div class="doodle" id="doodle" aria-hidden="true"></div>
       <div class="trump" id="trump"></div>
-      <button id="last" class="tool last" type="button">Última<br>vaza</button>
+      <button id="last" class="word last" type="button">última vaza</button>
       <div class="seat pos-2" data-pos="2"></div>
       <div class="seat pos-3" data-pos="3"></div>
       <div class="seat pos-1" data-pos="1"></div>
       <div class="trick" id="trick"></div>
       <div class="my-trump" id="my-trump" role="group" aria-label="O teu trunfo, virado na mesa"></div>
-      <div class="panel" id="panel" role="dialog" aria-live="polite" hidden></div>
     </div>
     <div class="me">
       <div class="seat pos-0" data-pos="0"></div>
       <p id="status" class="status" aria-live="polite"></p>
       <div class="emote-wrap">
-        <button id="emote-btn" class="tool icon" type="button" aria-label="Reagir" aria-expanded="false">😏</button>
-        <div id="emotes" class="emotes" hidden></div>
+        <button id="emote-btn" class="word" type="button" aria-expanded="false">mandar boca</button>
+        <div id="emotes" class="emotes napkin" hidden></div>
       </div>
     </div>
     <div class="hand" id="hand" role="group" aria-label="As tuas cartas"></div>
+    <div class="scrim" id="scrim" hidden></div>
+    <div class="panel" id="panel" role="dialog" aria-live="polite" hidden></div>
   </main>
 
   <div id="offline" class="offline" role="status" hidden>Sem ligação. A tentar voltar ao teu lugar…</div>
@@ -85,10 +102,10 @@
 
   <dialog id="rules" class="sheet">
     <h2 tabindex="-1" autofocus>Como se joga</h2>
-    <p>Quatro jogadores, duas duplas. O teu parceiro está à tua frente. A tua dupla é a <b class="us-text">azul</b> e a outra a <b class="them-text">vermelha</b>. Cada um recebe 10 cartas e ganha a mão a dupla que fizer mais de 60 dos 120 pontos.</p>
+    <p>Quatro jogadores, duas duplas. O teu parceiro está à tua frente. A tua dupla é a das <b class="us-text">caricas azuis</b> e a outra a das <b class="them-text">rolhas de tinto</b>. Cada um recebe 10 cartas e ganha a mão a dupla que fizer mais de 60 dos 120 pontos.</p>
     <table>
-      <caption>Da mais forte para a mais fraca</caption>
-      <tr><th>Ás</th><th>7</th><th>K</th><th>Q</th><th>J</th><th>6 5 4 3 2</th></tr>
+      <caption>Da mais forte para a mais fraca, com os pontos por baixo. As que valem pontos são cheias e as que não valem nada são só contorno.</caption>
+      <tr><th>A</th><th>7</th><th>K</th><th>Q</th><th>J</th><th>6 5 4 3 2</th></tr>
       <tr><td>11</td><td>10</td><td>4</td><td>3</td><td>2</td><td>0</td></tr>
     </table>
     <ul>
